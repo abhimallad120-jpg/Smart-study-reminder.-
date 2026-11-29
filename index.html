@@ -50,6 +50,7 @@ nav span{display:block;font-size:19px;margin-bottom:3px}
 </style>
   <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#151d35">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
@@ -849,6 +850,31 @@ if ("serviceWorker" in navigator) {
       });
   });
 }
+</script> 
+<script>
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+// Test database connection
+async function testDatabase() {
+    const { data, error } = await db
+        .from("reminders")
+        .select("id")
+        .limit(1);
+
+    if (error) {
+        console.error("Database connection failed:", error);
+    } else {
+        console.log("Smart Study Reminder database connected!");
+    }
+}
+
+testDatabase();
 </script>
 </body>
 </html>
